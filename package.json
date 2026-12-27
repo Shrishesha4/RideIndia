@@ -1,0 +1,32 @@
+{
+  "name": "explorer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "world": "cd factory && for s in osm buildings heights dem; do .venv/bin/python get.py $s || exit 1; done && .venv/bin/python osm.py && .venv/bin/python base.py && .venv/bin/python footprints.py && .venv/bin/python packs.py",
+    "wasm": "for f in sky tess; do rustc --edition 2021 --crate-type cdylib --target wasm32-unknown-unknown -C opt-level=3 -C panic=abort -C target-feature=+simd128 -C strip=symbols -o src/$f.wasm wasm/$f.rs || exit 1; done"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "jolt-physics": "^1.1.2",
+    "n8ao": "^2.1.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/baloo-thambi-2": "^5.3.1",
+    "@fontsource/mukta-malar": "^5.3.1",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  }
+}

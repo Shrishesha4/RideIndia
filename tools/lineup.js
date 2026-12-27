@@ -1,0 +1,4 @@
+// for ev.mjs: outfits side by side, facing the camera, close up. Set PICK to choose, else all.
+const g = game, b = g.bike, P = g.people, names = typeof PICK === 'undefined' ? P.names : PICK; g.crowd.update = () => {}; if (b.car) b.car.root.visible = false; b.draw = () => {}; b.speed = 0; const h = b.heading;
+g.crowd.draw = () => { g.props.live([]); names.forEach((n, i) => { for (const row of [0, 1]) { const u = (i + row * 0.5 - (names.length - 1) / 2) * 0.72, f = -1.4 + row * 1.5, x = b.x + Math.sin(h) * f + Math.cos(h) * u, z = b.z - Math.cos(h) * f + Math.sin(h) * u; P.draw(n, row ? 'talk' : 'walk', i * 0.37, x, g.world.terrain(x, z) + 0.06, z, h + Math.PI + (row ? 0.2 : 0.5), 0, [1, 1, 1, (i * 0.137 + row * 0.41 + 0.05) % 1], 1); } }); };
+await new Promise((r) => setTimeout(r, 900)); return names;

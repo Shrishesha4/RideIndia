@@ -1,0 +1,4 @@
+// for ev.mjs: how often do vehicles near you stand inside one another? Counts overlapping pairs once a second for 25 s while you stand in the road
+const { boxes } = await import('/src/hash.js'); const g = game, seen = {}; let pairs = 0, cars = 0; g.me.become('foot'); for (let t = 0; t < 25; t++) { await new Promise((r) => setTimeout(r, 1000)); const L = g.crowd.cars.filter((c) => !c.fresh && c.D < 120); cars += L.length;
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (Math.abs((a.y ?? 0) - (b.y ?? 0)) < 2 && boxes(a.x, a.z, a.heading, a.len - 0.3, a.wide - 0.2, b.x, b.z, b.heading, b.len - 0.3, b.wide - 0.2)) { pairs++; const k = [a.type, b.type, a.line === b.line ? 'same road' : 'other road', a.dir === b.dir ? 'same way' : 'opposite'].join(' '); seen[k] = (seen[k] ?? 0) + 1; } } }
+return { carsAverage: cars / 25, overlapsPerSecond: pairs / 25, seen };

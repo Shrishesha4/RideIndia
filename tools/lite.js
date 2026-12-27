@@ -1,0 +1,2 @@
+// for ev.mjs: every pool as [name, [copies, triangles each, thousands drawn] near, same for far]
+return Object.entries(game.props.pools).map(([n,p])=>[n,...p.map(q=>q&&[q.n,Math.round(q.meshes.reduce((a,m)=>a+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0)),Math.round(q.n*q.meshes.reduce((a,m)=>a+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0)/1000)])]).filter(a=>a[1]&&(a[1][0]||a[2]?.[0])).map(a=>JSON.stringify(a)).join(' ');

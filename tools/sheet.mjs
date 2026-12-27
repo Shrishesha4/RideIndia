@@ -1,0 +1,2 @@
+import { chromium } from 'playwright-core'; const [out, a, ...u] = process.argv.slice(2);
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu'] }), p = await b.newPage({ viewport: { width: 1750, height: Math.ceil(u.length / 7) * 228 } }); await p.goto(`http://localhost:5199/tools/sheet.html?a=${a}&u=${u.map((x) => '/' + x).join(',')}`); await p.waitForFunction(() => document.title === 'done', null, { timeout: 100000 }); await p.waitForTimeout(300); await p.screenshot({ path: out }); await b.close();

@@ -1,0 +1,5 @@
+<!doctype html><script type="module">
+import * as THREE from 'three'; import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'; const L = new FBXLoader(), out = [];
+for (const u of new URLSearchParams(location.search).get('u').split(',')) { try { const o = await L.loadAsync(u); const r = { u: u.split('/').pop(), meshes: [], bones: [], clips: o.animations.map((c) => [c.name, +c.duration.toFixed(2), c.tracks.length, c.tracks.slice(0, 3).map((t) => t.name)]) }; o.traverse((n) => { if (n.isMesh) r.meshes.push([n.name, n.isSkinnedMesh, n.geometry.attributes.position.count / 3, [].concat(n.material).map((m) => m.name), n.geometry.groups.length]); if (n.isBone) r.bones.push(n.name); }); const b = new THREE.Box3().setFromObject(o); r.box = b.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(1)); r.nb = r.bones.length; r.bones = r.bones.join(' ').slice(0, 1500); out.push(r); } catch (e) { out.push([u, String(e).slice(0, 200)]); } }
+window.R = out; document.title = 'done';
+</script>

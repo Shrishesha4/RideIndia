@@ -1,0 +1,3 @@
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+for (const n of process.argv.slice(2)) try { const r = (await io.read(`data/raw/models/${n}.glb`)).getRoot(); console.log(n, 'joints', r.listSkins().map((s) => s.listJoints().length).join(), 'anims', r.listAnimations().map((a) => a.getName()).join(), 'nodes', r.listNodes().length, r.listMaterials().map((m) => m.getName().slice(0, 14) + (m.getBaseColorTexture() ? '*' + m.getBaseColorTexture().getSize() : '') + (m.getAlphaMode() !== 'OPAQUE' ? m.getAlphaMode()[0] : '')).slice(0, 12).join(' | ')); } catch (e) { console.log(n, e.message); }
